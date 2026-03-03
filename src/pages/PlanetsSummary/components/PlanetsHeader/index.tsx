@@ -35,28 +35,28 @@ export const PlanetsHeader = ({
       </div>
 
       <Flex 
-        direction={{ base: 'column', sm: 'row' }} 
+        direction={{ base: 'column', sm: 'row' }}
         gap="md" 
-        align={{ base: 'stretch', sm: 'center' }}
+        align={{ base: 'flex-end', sm: 'flex-end' }} // Align children to right side
         w={{ base: '100%', md: 'auto' }}
       >
-        <div style={{ flex: 1, minWidth: '200px' }}>
+        <Flex justify={{ base: 'flex-end', sm: 'flex-start' }} style={{ flex: 1, minWidth: '200px', width: '100%' }}>
           <CustomFilterPopup
             label="Terrain"
             value={terrainFilter}
             options={terrainOptions}
             onChange={onTerrainChange}
           />
-        </div>
+        </Flex>
         
-        <div style={{ flex: 1, minWidth: '200px' }}>
+        <Flex justify={{ base: 'flex-end', sm: 'flex-start' }} style={{ flex: 1, minWidth: '200px', width: '100%' }}>
           <CustomFilterPopup
             label="Climate"
             value={climateFilter}
             options={climateOptions}
             onChange={onClimateChange}
           />
-        </div>
+        </Flex>
 
         <TextInput
           placeholder="Search planet by name..."

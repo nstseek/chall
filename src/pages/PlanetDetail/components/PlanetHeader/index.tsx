@@ -1,4 +1,4 @@
-import { Group, Title, Button, ActionIcon, Tooltip, useComputedColorScheme } from '@mantine/core';
+import { Group, Title, Button, ActionIcon, Tooltip, useComputedColorScheme, Flex } from '@mantine/core';
 import { useNavigate } from 'react-router-dom';
 import { IconPlanet, IconReceipt2 } from '@tabler/icons-react';
 import { CustomFilterPopup } from 'components';
@@ -55,12 +55,20 @@ export const PlanetHeader = ({
         </div>
       </Group>
 
-      <Group>
-        <CustomFilterPopup 
-          value={currencyFilter} 
-          options={currencyOptions}
-          onChange={onCurrencyFilterChange} 
-        />
+      <Flex 
+        direction={{ base: 'column', sm: 'row' }}
+        justify="flex-end" 
+        align={{ base: 'flex-end', sm: 'center' }}
+        gap="md"
+        w={{ base: '100%', sm: 'auto' }}
+      >
+        <Flex justify="flex-end" w={{ base: '100%', sm: 'auto' }}>
+          <CustomFilterPopup 
+            value={currencyFilter} 
+            options={currencyOptions}
+            onChange={onCurrencyFilterChange} 
+          />
+        </Flex>
         <Button 
           color="red" 
           variant={computedColorScheme === 'dark' ? 'light' : 'filled'}
@@ -69,7 +77,7 @@ export const PlanetHeader = ({
         >
           Block All Transactions
         </Button>
-      </Group>
+      </Flex>
     </Group>
   );
 };
