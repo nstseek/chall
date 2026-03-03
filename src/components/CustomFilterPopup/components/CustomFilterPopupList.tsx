@@ -14,7 +14,7 @@ export const CustomFilterPopupList = <T extends string>({
   onClose
 }: CustomFilterPopupListProps<T>) => {
   return (
-    <div className="absolute right-0 z-10 mt-2 w-56 origin-top-right rounded-md bg-white dark:bg-gray-800 shadow-lg ring-1 ring-black ring-opacity-5 dark:ring-gray-700 focus:outline-none">
+    <div className="absolute right-0 z-10 mt-2 w-56 origin-top-right rounded-md bg-white dark:bg-gray-800 shadow-lg ring-1 ring-black ring-opacity-5 dark:ring-gray-700 focus:outline-none max-h-60 overflow-y-auto">
       <div className="py-1">
         {options.map(({ val, label }) => (
           <button
