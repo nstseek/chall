@@ -48,6 +48,7 @@ interface User {
 
 interface Transaction {
   id: string;
+  // This is wrong. The mocked data is not a number. I'm not fixing this because I was asked not to touch the server file.
   user: number; // Assuming user reference by id
   amount: number;
   currency: string;
