@@ -1,369 +1,202 @@
-<div align='center'>
-  <img width='100%' src='https://cdn.prod.website-files.com/67e57166f96cd074b599cef1/67f64eb3650437f0d776ca14_67f3faf7757a2616f94a10c0_Ledn_Animation_short-1.gif'/>
-  <br><br>
-  <h3>Where digital assets come to life</h3>
-  <br><br>
-  <h1>Frontend technical challenge</h1>
-</div>
+# Coruscant Bank Frontend
 
-## Introduction
-Welcome to the Ledn frontend technical challenge! This challenge was designed to try to reproduce challenges Ledn faces actively.
+[![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Mantine](https://img.shields.io/badge/Mantine-7-339AF0?logo=mantine&logoColor=white)](https://mantine.dev/)
+[![React Query](https://img.shields.io/badge/React_Query-5-FF4154?logo=reactquery&logoColor=white)](https://tanstack.com/query)
 
-To make this experience both engaging and relevant, we've infused the challenge with a touch of creativity, drawing inspiration from the Star Wars theme.
+A responsive administrative interface for managing high-net-worth client transactions across a multi-planet financial system. Browse planet summaries, drill into per-planet transaction details, view real-time currency exchange rates, and take bulk actions on in-progress transactions — all in a clean, mobile-friendly UI.
 
-## Starting and submitting the application
-1. Create a new private repository on your personal GitHub account.
-2. Copy the content of Ledn challenge in your new private repository.
-3. Install dependencies with `npm install`.
-4. Start the application using `npm start`.
-5. Open [http://localhost:3000](http://localhost:3000) in your browser to test the app.
-6. Invite `ledn-reviewer` to your project once it is ready.
-7. Email your contact at Ledn with a confirmation that ledn-reviewer has been added as a contributor and your project is ready for review.
-8. Please include a screen capture of your solution, so we can assess whether there is differences between your environment and ours.
-9. We encourage the use of AI tools to enhance your development process. However, you must clearly document:
-   - Where your manual work ends and AI assistance begins.
-   - How you used AI in your development approach.
-10. Around 5 to 6 hours are expected to be invested in the challenge.
+---
 
-## The challenge
+## Features
 
-### Introduction
-Welcome to the Coruscant Bank's engineering department. In a galaxy far, far away, following the fall of the Empire, the financial landscape is in disarray, and you, esteemed engineer, have been entrusted with a crucial mission.
+- **Planets summary** — paginated table of all planets with live search by name, terrain filter, and climate filter
+- **Planet detail** — full transaction list for a selected planet with per-row amounts displayed in both GCS and ICS according to a live exchange rate
+- **Currency filter** — custom-built filter control (no UI library) to narrow transactions to GCS, ICS, or both
+- **Transaction totals** — running foot totals for each currency, automatically recalculated as filters change
+- **Block transactions** — one-click bulk action to move all `inProgress` transactions for a planet to `blocked`
+- **Real-time exchange rate** — fetched on every detail page load and applied to every transaction row
+- **Responsive layout** — adapts from mobile to desktop; header controls stack on small screens
 
-You are now responsible for managing the financial affairs of high-net-worth clients in the tumultuous aftermath of the Empire's collapse. Your role is pivotal as you navigate through the remnants of the Imperial financial system to bring order to the chaos left in its wake.
+---
 
-As the chosen engineer, you have access to critical information:
+## Getting Started
 
-* **Users:** A roster of high-net-worth individuals whose fortunes are entwined with the fate of the galaxy.
+### Prerequisites
 
-* **Planets:** The vast array of planets where Coruscant Bank operates, each with its unique economic challenges and opportunities.
+- Node.js 20+
+- npm
 
-* **Transactions:** Detailed records of your clients' financial transactions, recorded in both the now obsolete "Imperial Crown Standard" and the widely accepted "Galactic Credit Standard".
+### Installation
 
-* **Exchange rates:** The fluctuating exchange rates between the "Imperial Crown Standard" and the "Galactic Credit Standard", adding an extra layer of complexity to financial reconciliation.
-
-In the wake of the Empire's fall, the Republic has turned to Coruscant Bank to aid in rectifying the administrative chaos left behind. Your mission is to build the foundation of the administrative application, which will eventually ensure the seamless transition of high-net-worth clients into the new era.
-
-## Requirements
-
-Your task is to design the foundation of a responsive user interface capable of identifying planets susceptible to uprisings and enabling proactive intervention. The objective is to build a UI that assists administrators in analyzing transactions across various planets. To meet this goal, adhere to the following guidelines:
-
-1. **Summary**
-  - The administrators would like to see a summary of all the planets of the galaxy.
-  - From those planets, they would like to be able to search for a planet by its name.
-
-2. **Detail**
-  - The administrators would like to access detailed information of the planet.
-  - They would like to filter the transactions by its currency type (GSC (Galactic Credit Standard) and ICS (Imperial Crown Standard)).
-  - They would like to see each transaction in each currency (GSC and ISC) according to a real-time exchange rate.
-  - They would like to see the total amount transacted (displayed in both GSC and in ISC).
-
-### Technical requirements
-To ensure the success of your mission, adopt the following technical specifications:
-
-* **Technologies & languages:**
-  - Use `React Query` to execute all the requests to the endpoints.
-  - Build the solution using `Typescript` and `React`.
-  - In order to allow us to review a similar set of challenges, do not update, change or edit the mock server.
-  - You're free to add more libraries to package.json that you feel are important for this project, except for:
-    - UI component libraries. In order to allow us to review a similar set of challenges, use only Mantine (already included in package.json).
-
-* **User interface:**
-  - Organize the UI to the best of your knowledge and judgment as if this was a real application.
-  - Ensure the UI is responsive, even in very small screens.
-  - In order to allow us to review HTML and CSS knowledge, the component to filter the transactions by its currency type should be coded from scratch, without using the UI component libraries.
-
-* **Flexible requirements:**
-You MUST choose 2 of the following requirements:
-
-  - Implement a solution capable of turning all transactions with a status of `inProgress` for a given planet to `blocked` using a planet ID.
-  - Add additional controls to filter the planets by terrain and climate.
-  - Create the UI from scratch without using any UI component libraries.
-  - Add multiple languages to the application.
-    - This should be built from scratch, without the addition of a i18n library for it (such as react-i18next or react-intl).
-  - Add automated tests.
-
-* **Testing and validation:**
-  - Provide screenshots or recording of the final implementation.
-  - Provide comprehensive guidelines for testing your data architecture.
-  - Include step-by-step instructions for starting the solution.
-  - Provide which flexible requirements you have chosen.
-  - Provide within your documentation specific areas where AI was used (components, logic, styling, etc.).
-
-## Evaluation Criteria
-
-Your submission will be evaluated based on:
-
-- **Code Quality**: Clean, maintainable, and well-structured code
-- **Technical Implementation**: Proper use of React, TypeScript, and React Query
-- **UI/UX Design**: Responsive design and user experience
-- **Problem-Solving**: How well you address the requirements
-- **AI Integration**: Thoughtful use of AI tools and clear documentation of their usage
-
-**Important**: During the interview process, you may be asked to explain any part of your codebase, including sections where AI was used. Be prepared to discuss your decision-making process and demonstrate understanding of all implemented solutions.
-
-## Technical documentation
-
-### Backend data information
-* ExchangeRate:
-  * `rate`: Value of ICS in the GCS currency
-
-* Planet:
-  * `id`: Unique ID of the planet
-  * `residents`: List of IDs belonging to users
-
-* User:
-  * `id`: Unique ID of the user
-  * `homeworld`: ID of the homeworld of a user
-
-* Transaction:
-  * `id`: Unique transaction ID
-  * `user`: ID of the user the transaction belongs to
-  * `amount`: Amount of a given transaction
-  * `currency`: Currency of the transaction (either `ICS` or `GCS`)
-  * `date`: Date in ISO-8601 format
-  * `status`: Status of the transaction which can be `inProgress`, `completed` or `blocked`
-
-### Swagger
-#### PLANETS
-##### Get all planets
-* **Endpoint**: `/api/planets`
-* **Method**: GET
-* **Description**: Retrieve all planets.
-* **Response**:
-```json
-{
-  "planets": [
-    {
-      "name": "Planet 1",
-      "rotation_period": "24",
-      "orbital_period": "365",
-      "diameter": "12742",
-      "climate": "temperate",
-      "gravity": "1",
-      "terrain": "grasslands",
-      "surface_water": "40",
-      "population": "1000000000",
-      "residents": [],
-      "films": [],
-      "created": "2024-01-18T12:00:00Z",
-      "edited": "2024-01-18T12:00:00Z",
-      "id": "1"
-    },
-    // ... other planets ...
-  ]
-}
+```bash
+git clone <repo-url>
+cd coruscant-bank-frontend
+npm install
 ```
 
-##### Get planet by ID
-* **Endpoint**: `/api/planets/:id`
-* **Method**: GET
-* **Description**: Retrieve a planet by ID.
-* **Parameters**:
-  * **id** (path): ID of the planet.
-* **Response**:
-```json
-{
-  "name": "Planet 1",
-  "rotation_period": "24",
-  "orbital_period": "365",
-  "diameter": "12742",
-  "climate": "temperate",
-  "gravity": "1",
-  "terrain": "grasslands",
-  "surface_water": "40",
-  "population": "1000000000",
-  "residents": [],
-  "films": [],
-  "created": "2024-01-18T12:00:00Z",
-  "edited": "2024-01-18T12:00:00Z",
-  "id": "1"
-}
+### Running Locally
+
+```bash
+npm start
 ```
 
-#### USERS
-##### Get all users
-* **Endpoint**: `/api/users`
-* **Method**: GET
-* **Description**: Retrieve all users.
-* **Response**:
-```json
-{
-  "users": [
-    {
-      "name": "User 1",
-      "height": "170",
-      "mass": "70",
-      // ... other user properties ...
-      "id": "1"
-    },
-    // ... other users ...
-  ]
-}
+The dev server starts at `http://localhost:3000`. All API requests are intercepted by a MirageJS mock server bundled into the app, so no external backend is required.
+
+### Building for Production
+
+```bash
+npm run build
 ```
 
-##### Get user by ID
-* **Endpoint**: `/api/users/:id`
-* **Method**: GET
-* **Description**: Retrieve a user by ID.
-* **Parameters**:
-  * **id** (path): ID of the user.
-* **Response**:
-```json
-{
-  "name": "User 1",
-  "height": "170",
-  "mass": "70",
-  // ... other user properties ...
-  "id": "1"
-}
+The production bundle is output to `build/`.
+
+### Running Tests
+
+```bash
+npm test
 ```
 
-##### Get users by homeworld
-* **Endpoint**: `/api/users/planet/:planetId`
-* **Method**: GET
-* **Description**: Retrieve users by homeworld.
-* **Parameters**:
-  * **planetId** (path): ID of the homeworld planet.
-* **Response**:
-```json
-{
-  "users": [
-    {
-      "name": "User 1",
-      "height": "170",
-      "mass": "70",
-      // ... other user properties ...
-      "id": "1"
-    },
-    // ... other users ...
-  ]
-}
+---
+
+## Architecture
+
+### Project Structure
+
 ```
-#### TRANSACTIONS
-##### Get all transactions
-* **Endpoint**: `/api/transactions`
-* **Method**: GET
-* **Description**: Retrieve all transactions.
-* **Response**:
-```json
-{
-  "transactions": [
-    {
-      "id": "1",
-      "user": 1,
-      "amount": 100,
-      "currency": "GCS",
-      "date": "2024-01-18T12:00:00Z"
-    },
-    // ... other transactions ...
-  ]
-}
-```
-##### Get transaction by ID
-* **Endpoint**: `/api/transactions/:id`
-* **Method**: GET
-* **Description**: Retrieve a transaction by ID.
-* **Parameters**:
-  * **id** (path): ID of the transaction.
-* **Response**:
-```json
-{
-  "id": "1",
-  "user": 1,
-  "amount": 100,
-  "currency": "GCS",
-  "date": "2024-01-18T12:00:00Z"
-}
+src/
+├── api/
+│   └── client.ts                       # Configured Axios instance
+├── components/
+│   ├── AppHeader/                       # Global navigation header
+│   ├── CustomFilterPopup/               # Custom currency filter control (no UI lib)
+│   │   └── components/
+│   │       ├── CustomFilterPopupButton.tsx
+│   │       └── CustomFilterPopupList.tsx
+│   └── DataTable/                       # Generic table wrapper with loading/error/empty states
+│       └── components/
+│           ├── DataTableEmpty.tsx
+│           ├── DataTableError.tsx
+│           └── DataTableLoading.tsx
+├── hooks/
+│   ├── useBlockTransactions.ts          # Bulk-block inProgress transactions for a planet
+│   ├── useCurrencyConversion.ts         # Convert amounts between GCS and ICS
+│   ├── usePlanetFilterOptions.ts        # Derive terrain/climate filter options from planet list
+│   ├── usePlanetSearch.ts               # Filter planets by name, terrain, and climate
+│   ├── useTransactionFilter.ts          # Filter transactions by currency
+│   └── useTransactionTotals.ts          # Compute per-currency totals for visible transactions
+├── mockData/
+│   ├── planets.ts
+│   ├── transactions.ts
+│   └── users.ts
+├── pages/
+│   ├── PlanetsSummary/                  # Summary page — planet list with filters
+│   │   └── components/
+│   │       ├── PlanetsHeader/           # Search + terrain/climate filter controls
+│   │       └── PlanetsTable/            # Planet rows with navigation links
+│   ├── PlanetDetail/                    # Detail page — transactions for one planet
+│   │   └── components/
+│   │       ├── PlanetHeader/            # Planet metadata + block-transactions button
+│   │       └── TransactionsTable/       # Transaction rows, currency filter, totals footer
+│   └── NotFound.tsx
+├── queries/
+│   ├── exchangeRate/                    # useGetExchangeRate
+│   ├── planets/                         # useGetPlanets, useGetPlanet
+│   ├── transactions/                    # useGetTransactions, useGetTransactionsByPlanet,
+│   │                                    # useGetTransactionsByUser(s), useUpdateTransactionsBatch
+│   └── users/                           # useGetUsers, useGetUser, useGetUsersByPlanet
+├── utils/
+│   └── formatters.ts                    # Currency and number formatting helpers
+├── server.ts                            # MirageJS mock API server
+└── App.tsx                              # Route definitions
 ```
 
-##### Get transactions by user ID
-* **Endpoint**: `/api/transactions/user/:userId`
-* **Method**: GET
-* **Description**: Retrieve transactions by user ID.
-* **Parameters**:
-  * **userId** (path): ID of the user.
-* **Response**:
-```json
-{
-  "transactions": [
-    {
-      "id": "1",
-      "user": 1,
-      "amount": 100,
-      "currency": "ICS",
-      "date": "2024-01-18T12:00:00Z",
-      "status": "inProgress"
-    },
-    // ... other transactions ...
-  ]
-}
-```
+### Design Decisions
 
-##### Get transactions for multiple user IDs
-* **Endpoint**: `/api/transactions/users/:userIds`
-* **Method**: GET
-* **Description**: Retrieve transactions by user ID.
-* **Parameters**:
-  * **userIds** (path): ID of the user.
-* **Response**:
-```json
-{
-  "transactions": [
-    {
-      "id": "1",
-      "user": 1,
-      "amount": 100,
-      "currency": "ICS",
-      "date": "2024-01-18T12:00:00Z",
-      "status": "inProgress"
-    },
-    // ... other transactions ...
-  ]
-}
-```
+**Feature-scoped components.** Each page owns its sub-components. Only genuinely reusable pieces (`AppHeader`, `CustomFilterPopup`, `DataTable`) live in the top-level `components/` folder, keeping shared namespaces clean.
 
-##### Update batch of transactions
-* **Endpoint**: `/api/transactions/update-batch`
-* **Method**: PUT
-* **Description**: Update a batch of transactions at once.
-* **Request payload**:
-```json
-{
-  "transactions": [
-    {
-      "id": "1",
-      "user": 1,
-      "amount": 150,
-      "currency": "USD",
-      "date": "2024-01-18T12:00:00Z",
-      "status": "processed"
-    },
-    // ... other transactions in the batch
-  ]
-}
-```
+**Query/hook separation.** Raw React Query hooks live in `queries/` and handle data fetching, caching, and key management. Derived business logic — filtering, totalling, conversion — lives in `hooks/` as plain hooks that consume query data. This keeps each layer focused and independently testable.
 
-* **Response**:
-```json
-{
-  "message": "Batch of transactions updated successfully"
-}
-```
+**Custom filter control.** The currency filter is intentionally built without any UI component library to demonstrate HTML/CSS fundamentals. It lives in `CustomFilterPopup/` and can be dropped into any context.
 
-#### EXCHANGE RATE
-##### Get exchange rate
-* **Endpoint**: `/api/exchange-rate`
-* **Method**: GET
-* **Description**: Retrieve the current exchange rate between GCS and ICS. The rate is how many GCS (Galactic Credit Standard) it takes to amount to 1 ICS (Imperial Crown Standard)
-* **Response**:
-```json
-{
-  "rate": "1.123456"
-}
-```
+**MirageJS mock server.** All API endpoints are intercepted at the network layer by MirageJS, so the app runs fully offline. The mock server is defined in `server.ts` and is not modified as part of the application logic.
 
-<div align='center'>
-  <h3>Do not hesitate to send us any questions if you have any.</h3>
-  <h1>May the Force be with you!</h1>
-</div>
+**Decimal.js for precision arithmetic.** Financial calculations use `Decimal.js` to avoid floating-point rounding errors when converting between currencies and summing transaction totals.
+
+---
+
+## API Reference
+
+The app consumes a REST API with the following endpoints. In development, all requests are handled by the MirageJS mock server.
+
+### Planets
+
+| Method | Endpoint           | Description         |
+| ------ | ------------------ | ------------------- |
+| GET    | `/api/planets`     | List all planets    |
+| GET    | `/api/planets/:id` | Get a single planet |
+
+### Users
+
+| Method | Endpoint                      | Description                    |
+| ------ | ----------------------------- | ------------------------------ |
+| GET    | `/api/users`                  | List all users                 |
+| GET    | `/api/users/:id`              | Get a single user              |
+| GET    | `/api/users/planet/:planetId` | List users by homeworld planet |
+
+### Transactions
+
+| Method | Endpoint                           | Description                          |
+| ------ | ---------------------------------- | ------------------------------------ |
+| GET    | `/api/transactions`                | List all transactions                |
+| GET    | `/api/transactions/:id`            | Get a single transaction             |
+| GET    | `/api/transactions/user/:userId`   | List transactions for one user       |
+| GET    | `/api/transactions/users/:userIds` | List transactions for multiple users |
+| PUT    | `/api/transactions/update-batch`   | Bulk-update a set of transactions    |
+
+### Exchange Rate
+
+| Method | Endpoint             | Description                                     |
+| ------ | -------------------- | ----------------------------------------------- |
+| GET    | `/api/exchange-rate` | Current GCS/ICS rate (`rate`: ICS value in GCS) |
+
+---
+
+## Data Model
+
+| Entity       | Key fields                                                                        |
+| ------------ | --------------------------------------------------------------------------------- |
+| Planet       | `id`, `name`, `climate`, `terrain`, `population`, `residents` (array of user IDs) |
+| User         | `id`, `name`, `homeworld` (planet ID)                                             |
+| Transaction  | `id`, `user` (user ID), `amount`, `currency` (`GCS`\|`ICS`), `date`, `status`     |
+| ExchangeRate | `rate` — how many GCS equal 1 ICS                                                 |
+
+Transaction `status` values: `inProgress`, `completed`, `blocked`.
+
+---
+
+## Technology Stack
+
+| Layer        | Technology                       | Purpose                                                    |
+| ------------ | -------------------------------- | ---------------------------------------------------------- |
+| Framework    | **React 18** + **TypeScript**    | UI components with full type safety                        |
+| Routing      | **React Router 6**               | Client-side SPA routing                                    |
+| UI Library   | **Mantine 7**                    | Component library, theming, responsive layout              |
+| Server State | **TanStack React Query 5**       | Data fetching, caching, and cache invalidation             |
+| HTTP Client  | **Axios**                        | Typed API calls with interceptors                          |
+| Mock API     | **MirageJS**                     | In-browser REST API mock for development                   |
+| Styling      | **Styled Components + Tailwind** | CSS-in-JS for component styles, utility classes for layout |
+| Arithmetic   | **Decimal.js**                   | Precision currency calculations                            |
+| Formatting   | **Numeral.js**                   | Human-readable number and currency display                 |
+
+---
+
+## Scripts
+
+| Command         | Description                               |
+| --------------- | ----------------------------------------- |
+| `npm start`     | Start the development server on port 3000 |
+| `npm run build` | Build the production bundle               |
+| `npm test`      | Run the test suite in watch mode          |
+| `npm run eject` | Eject from Create React App               |
